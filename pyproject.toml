@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kanof"
+version = "0.1.0"
+description = "KAN vs MLP vs KRR for the 1D non-interacting kinetic-energy density functional (orbital-free DFT proof-of-concept)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.12"
+authors = [{ name = "Jatin Rana" }]
+keywords = ["orbital-free-dft", "kolmogorov-arnold-networks", "density-functional", "machine-learning", "physics"]
+
+# Runtime deps are pinned in requirements.txt (incl. the CPU torch index + pykan --no-deps).
+# This list is intentionally unpinned/loose so `pip install -e .` works after requirements.txt.
+dependencies = [
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "torch",
+    "sympy",
+    "matplotlib",
+    "pandas",
+    "pyyaml",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["ruff==0.6.9", "pytest==8.3.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "scripts", "tests"]
+extend-exclude = [".venv", "data", "results", "notebooks"]
+
+[tool.ruff.lint]
+# pycodestyle (E,W), pyflakes (F), isort (I), pyupgrade (UP), bugbear (B), naming (N).
+select = ["E", "W", "F", "I", "UP", "B", "N"]
+# Physics code uses single-letter / single-capital math names (G, H, T, N, M, ...); allow them in
+# arguments (N803), locals (N806), method names like the M/G properties (N802), and class/module
+# attributes like learning_curve_N (N815/N816). E741 permits ambiguous names such as `l`.
+ignore = ["N802", "N803", "N806", "N815", "N816", "E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]

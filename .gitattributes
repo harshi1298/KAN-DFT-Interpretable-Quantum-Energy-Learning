@@ -1,0 +1,8 @@
+# Normalise line endings to LF for text files (avoids CRLF churn on Windows checkouts).
+* text=auto eol=lf
+
+# Treat figures and other binaries as binary.
+*.png binary
+*.glb binary
+*.npz binary
+*.ipynb -text

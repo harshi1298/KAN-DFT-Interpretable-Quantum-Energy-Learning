@@ -1,0 +1,33 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Generated dataset cache (fully regenerable from a seed -> not committed)
+data/
+
+# Pipeline run artifacts (metrics/tables are regenerated into RESULTS.md)
+results/
+*.log
+
+# pykan writes spline checkpoints / model dirs during training
+model/
+model_ckpt/
+**/model_*/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Keep committed figures: figures/ is intentionally tracked.
